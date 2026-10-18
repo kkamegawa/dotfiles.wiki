@@ -1,6 +1,7 @@
 # Plan: Separate shared and local ownership for Codex and Claude configs
 
 - Issue: [#68](https://github.com/kkamegawa/dotfiles/issues/68)
+- Pull request: [#74](https://github.com/kkamegawa/dotfiles/pull/74)
 - Japanese version: [Plan-codex-claude-config-ownership_ja](Plan-codex-claude-config-ownership_ja)
 
 ## Context
@@ -20,28 +21,28 @@ The repository keeps only a fragment of managed keys. On every `chezmoi apply`, 
 ## Merge rules
 
 - Scalars and tables: managed keys overwrite the local value.
-- Arrays: union. Managed items are always present; local extras are kept. Selected paths can be declared as replace.
-- Comments, key order, and unmanaged keys are preserved.
-- Idempotent: nothing is written when the result is unchanged. Invalid existing files abort the run without being overwritten.
-- Existing file mode is kept; new files on Unix are created with `600`. Writes are atomic and UTF-8 without BOM.
+- Arrays: replaced by the managed value, except at declared union paths (Claude `permissions.*`, sandbox lists, `hooks.<event>`), where managed items are always present and local extras are kept.
+- Claude hook entries that run the repository hook scripts are repository-owned: they are removed and re-added from the fragment. Other hook entries are kept.
+- Idempotent: a second apply changes nothing. An invalid existing file makes the apply fail without overwriting it.
+- The file mode is kept (`private_` gives `600` for Codex). The result is re-serialized, so comments are dropped, tables re-indented, and keys sorted on the first apply.
 
 ## Mechanism
 
-`run_after` scripts (`.sh` and `.ps1`, like `run_after_20-mise-upgrade.*`) call `scripts/merge_config.py` through `uv run --script` with a pinned `tomlkit`. Because the real file is not a chezmoi-tracked target, the overwrite prompt cannot occur.
+Each file is produced by a chezmoi `modify_` template (the `chezmoi:modify-template` marker, no `.tmpl` suffix). chezmoi passes the current file as `.chezmoi.stdin`; the template parses it with `fromToml` / `fromJson`, merges the managed fragments, and prints the result. No interpreter, uv, or Python is needed at runtime, so the same source works on Windows, macOS, Linux/WSL, and Dev Containers.
 
-A chezmoi-native `modify_` template was considered. It needs no extra dependency, but it re-serializes the file (comments lost) and is expected to hit the same last-written state check. A spike confirms this before the mechanism is fixed.
+Spike result (#69): a plain file triggers the `has changed since chezmoi last wrote it` prompt after an app edit, but a `modify_` file does not. This replaced the earlier idea of `run_after` scripts calling a uv/tomlkit helper. The cost accepted with the template form is that comments are dropped and keys are re-sorted.
 
 ## Implementation
 
-1. Spike: verify `modify_` state-check behavior in a scratch home (sub-issue #69).
-2. Design docs: add `docs/ai-tool-config.md` and `docs/ai-tool-config_ja.md`; update the AI tool table in `docs/architecture.md` (#70).
-3. Helper: `scripts/merge_config.py`, pytest cases, and an ubuntu/windows job in `lint.yml` (#71).
-4. Codex: managed fragments under `home/.chezmoitemplates`, rendered managed file, `run_after` scripts; exclude `node_repl`, `marketplaces.*`, `plugins.*`, and `BROWSER_USE_*`; remove `dot_codex/config.toml.tmpl` (#72).
-5. Claude: managed `permissions`, `sandbox`, `statusLine`, `env` and similar; keep `hooks` and `enabledPlugins` local; move Windows/Unix branches into overlays; remove the duplicate `attribution` key; remove `dot_claude/settings.json.tmpl` (#73).
+1. Spike: verify `modify_` state-check behavior in a scratch home (#69, done).
+2. Design docs: add `docs/ai-tool-config.md` and `docs/ai-tool-config_ja.md`; update the AI tool table in `docs/architecture.md` and the README (#70).
+3. Shared logic and tests: `home/.chezmoitemplates/merge/deep` (deep merge with union paths), `scripts/tests/test_config_merge.py`, and a `config-merge-tests` job in `lint.yml` on ubuntu and windows (#71).
+4. Codex: fragments `codex/{paths,common.toml,darwin.toml,linux.toml,windows.toml}` and `dot_codex/modify_private_config.toml`; `node_repl`, `marketplaces.*`, `plugins.*`, and `projects.*` stay local; remove `dot_codex/config.toml.tmpl` (#72).
+5. Claude: fragments `claude/{paths,common.json,unix.json,windows.json}` and `dot_claude/modify_settings.json`; `enabledPlugins` and foreign hooks stay local; remove the duplicate `attribution` key; remove `dot_claude/settings.json.tmpl` (#73).
 
 ## Verification
 
-- Unit tests for the helper: empty file, app-added keys preserved, array union, invalid input, idempotence, CRLF, Windows paths.
-- CI: tests on ubuntu and windows.
-- Dry run on a temporary HOME copied from the real files, checking `--check` output and a real merge.
+- Tests (13 cases): fresh file, app-owned keys preserved, managed values win (including `false`), integers stay integers, array union and hook ownership, idempotence, invalid input fails without changing the file, OS overlay.
+- CI: the tests run on ubuntu and windows.
+- Scratch copies of the real files: every key of the previously rendered templates keeps its value and no existing key is lost.
 - Manual `chezmoi apply` on macOS and Windows by the maintainer: no prompt, managed keys applied, app-owned keys unchanged.

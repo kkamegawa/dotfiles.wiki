@@ -1,6 +1,7 @@
 # 計画: Codex と Claude の設定における共通設定とローカル設定の所有権分離
 
 - Issue: [#68](https://github.com/kkamegawa/dotfiles/issues/68)
+- Pull request: [#74](https://github.com/kkamegawa/dotfiles/pull/74)
 - English version: [Plan-codex-claude-config-ownership](Plan-codex-claude-config-ownership)
 
 ## 背景
@@ -20,28 +21,28 @@
 ## マージ規則
 
 - スカラーとテーブル: 管理キーがローカル値を上書きします。
-- 配列: 和集合にします。管理側の要素は必ず存在し、ローカルの追加要素は残ります。パスを指定して置換にもできます。
-- コメント、キーの順序、管理外キーは保持します。
-- 冪等: 結果が変わらなければ書き込みません。既存ファイルが不正なら、上書きせずに中断します。
-- 既存ファイルのモードは維持し、Unix で新規作成するときは `600` にします。書き込みはアトミックで、UTF-8（BOM なし）です。
+- 配列: 管理値で置換します。ただし宣言した和集合パス（Claude の `permissions.*`、sandbox の各リスト、`hooks.<event>`）では、管理側の要素は必ず存在し、ローカルの追加要素は残ります。
+- リポジトリのフックスクリプトを実行する Claude のフックエントリは、リポジトリ所有です。削除して断片から再追加します。それ以外のフックエントリは保持します。
+- 冪等: 2回目の apply では何も変わりません。既存ファイルが不正な場合は、上書きせずに apply が失敗します。
+- ファイルモードは維持します（Codex は `private_` で `600`）。結果は再シリアライズされるため、最初の apply でコメントが消え、テーブルがインデントし直され、キーが並べ替えられます。
 
 ## 方式
 
-`run_after` スクリプト（`run_after_20-mise-upgrade.*` と同様に `.sh` と `.ps1`）が、`uv run --script` で `scripts/merge_config.py` を呼びます。依存の `tomlkit` はバージョンを固定します。実ファイルは chezmoi が追跡する対象ではないため、上書き確認は発生しません。
+各ファイルは chezmoi の `modify_` テンプレート（`chezmoi:modify-template` マーカーを持ち、`.tmpl` 拡張子なし）で生成します。chezmoi は現在のファイルを `.chezmoi.stdin` として渡します。テンプレートは `fromToml` / `fromJson` で解析し、管理断片をマージして結果を出力します。実行時にインタープリタ、uv、Python は不要で、同じソースが Windows、macOS、Linux/WSL、Dev Container で動きます。
 
-chezmoi 標準の `modify_` テンプレートも検討しました。追加依存は要りませんが、ファイルを再シリアライズするためコメントが失われ、同じ「最後に書いた状態」チェックに掛かると見込まれます。方式を確定する前に、スパイクで確認します。
+スパイクの結果（#69）: 通常のファイルはアプリの編集後に `has changed since chezmoi last wrote it` の確認が出ますが、`modify_` ファイルでは出ません。これにより、uv/tomlkit のヘルパーを `run_after` スクリプトから呼ぶ当初案をやめました。テンプレート方式で受け入れたコストは、コメントが消えることとキーが並べ替えられることです。
 
 ## 実装
 
-1. スパイク: 一時 HOME で `modify_` の状態チェックの挙動を確認します（子 Issue #69）。
-2. 設計書: `docs/ai-tool-config.md` と `docs/ai-tool-config_ja.md` を追加し、`docs/architecture.md` の AI ツール表を更新します（#70）。
-3. ヘルパー: `scripts/merge_config.py`、pytest のケース、`lint.yml` の ubuntu/windows ジョブ（#71）。
-4. Codex: `home/.chezmoitemplates` に管理断片を置き、描画した管理ファイルと `run_after` スクリプトを作ります。`node_repl`、`marketplaces.*`、`plugins.*`、`BROWSER_USE_*` は管理から除外し、`dot_codex/config.toml.tmpl` を削除します（#72）。
-5. Claude: `permissions`、`sandbox`、`statusLine`、`env` などを管理し、`hooks` と `enabledPlugins` はローカルのままにします。Windows/Unix の分岐を overlay に移し、重複する `attribution` キーを削除し、`dot_claude/settings.json.tmpl` を削除します（#73）。
+1. スパイク: 一時 HOME で `modify_` の状態チェックの挙動を確認します（#69、完了）。
+2. 設計書: `docs/ai-tool-config.md` と `docs/ai-tool-config_ja.md` を追加し、`docs/architecture.md` の AI ツール表と README を更新します（#70）。
+3. 共通ロジックとテスト: `home/.chezmoitemplates/merge/deep`（和集合パス付きのディープマージ）、`scripts/tests/test_config_merge.py`、`lint.yml` の ubuntu/windows 向け `config-merge-tests` ジョブ（#71）。
+4. Codex: 断片 `codex/{paths,common.toml,darwin.toml,linux.toml,windows.toml}` と `dot_codex/modify_private_config.toml`。`node_repl`、`marketplaces.*`、`plugins.*`、`projects.*` はローカルのままにし、`dot_codex/config.toml.tmpl` を削除します（#72）。
+5. Claude: 断片 `claude/{paths,common.json,unix.json,windows.json}` と `dot_claude/modify_settings.json`。`enabledPlugins` と他ツールのフックはローカルのままにし、重複する `attribution` キーと `dot_claude/settings.json.tmpl` を削除します（#73）。
 
 ## 検証
 
-- ヘルパーの単体テスト: 空ファイル、アプリ追加キーの保持、配列の和集合、不正入力、冪等性、CRLF、Windows パス。
+- テスト（13ケース）: 新規ファイル、アプリ所有キーの保持、管理値の優先（`false` を含む）、整数が整数のままであること、配列の和集合とフックの所有権、冪等性、不正入力で失敗してもファイルが変わらないこと、OS overlay。
 - CI: ubuntu と windows でテストを実行します。
-- 実ファイルをコピーした一時 HOME で、`--check` の出力と実際のマージを確認します。
+- 実ファイルのコピーで、旧テンプレートが出力していた全キーが同じ値を保ち、既存キーが失われないことを確認します。
 - macOS と Windows でメンテナーが `chezmoi apply` を手動実行し、確認が出ないこと、管理キーが反映されること、アプリ所有のキーが変わらないことを確認します。
