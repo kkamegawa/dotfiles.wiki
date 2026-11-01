@@ -14,7 +14,7 @@ dotfiles Wiki へようこそ。この索引では、承認済みの実装計画
 | 計画 | 日付 | 関連 Issue | English |
 | --- | --- | --- | --- |
 | [Codex と Claude の設定を共有設定とローカル設定に分離](https://github.com/kkamegawa/dotfiles/wiki/Plan-codex-claude-config-ownership_ja) | 2026-10-19 | [Issue #68](https://github.com/kkamegawa/dotfiles/issues/68) | [English](https://github.com/kkamegawa/dotfiles/wiki/Plan-codex-claude-config-ownership) |
-| [スクリプト作成サブエージェント](https://github.com/kkamegawa/dotfiles/wiki/plan/2026-11-01/script-author-agents) | 2026-11-01 | [Issue #96](https://github.com/kkamegawa/dotfiles/issues/96) | — |
+| [スクリプト作成サブエージェント](https://github.com/kkamegawa/dotfiles/wiki/script-author-agents) | 2026-11-01 | [Issue #96](https://github.com/kkamegawa/dotfiles/issues/96) | — |
 
 ## 開発環境
 
