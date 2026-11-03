@@ -8,6 +8,7 @@ Welcome to the dotfiles wiki! This index groups approved implementation plans by
 | --- | --- | --- | --- |
 | [Manage user-scope winget packages with mise](https://github.com/kkamegawa/dotfiles/wiki/Plan-winget-to-mise) | 2026-10-12 | [Issue #62](https://github.com/kkamegawa/dotfiles/issues/62) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/Plan-winget-to-mise_ja) |
 | [Force upgrades for mise-managed WinGet packages](https://github.com/kkamegawa/dotfiles/wiki/force-mise-winget-upgrades) | 2026-10-23 | [Issue #75](https://github.com/kkamegawa/dotfiles/issues/75) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/force-mise-winget-upgrades_ja) |
+| [Update macOS Homebrew casks during chezmoi updates](https://github.com/kkamegawa/dotfiles/wiki/update-homebrew-casks-on-chezmoi-update) | 2026-11-03 | [Issue #6](https://github.com/kkamegawa/dotfiles/issues/6) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/update-homebrew-casks-on-chezmoi-update_ja) |
 
 ## Agent configuration
 

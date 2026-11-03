@@ -8,6 +8,7 @@ dotfiles Wiki へようこそ。この索引では、承認済みの実装計画
 | --- | --- | --- | --- |
 | [ユーザースコープの winget パッケージを mise で管理](https://github.com/kkamegawa/dotfiles/wiki/Plan-winget-to-mise_ja) | 2026-10-12 | [Issue #62](https://github.com/kkamegawa/dotfiles/issues/62) | [English](https://github.com/kkamegawa/dotfiles/wiki/Plan-winget-to-mise) |
 | [mise 管理の WinGet パッケージを強制更新](https://github.com/kkamegawa/dotfiles/wiki/force-mise-winget-upgrades_ja) | 2026-10-23 | [Issue #75](https://github.com/kkamegawa/dotfiles/issues/75) | [English](https://github.com/kkamegawa/dotfiles/wiki/force-mise-winget-upgrades) |
+| [chezmoi 更新時に macOS の Homebrew cask を更新](https://github.com/kkamegawa/dotfiles/wiki/update-homebrew-casks-on-chezmoi-update_ja) | 2026-11-03 | [Issue #6](https://github.com/kkamegawa/dotfiles/issues/6) | [English](https://github.com/kkamegawa/dotfiles/wiki/update-homebrew-casks-on-chezmoi-update) |
 
 ## エージェント設定
 
