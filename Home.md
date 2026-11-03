@@ -18,6 +18,7 @@ Welcome to the dotfiles wiki! This index groups approved implementation plans by
 | [Separate shared and local ownership for Codex and Claude configs](https://github.com/kkamegawa/dotfiles/wiki/Plan-codex-claude-config-ownership) | 2026-10-19 | [Issue #68](https://github.com/kkamegawa/dotfiles/issues/68) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/Plan-codex-claude-config-ownership_ja) |
 | [Script author subagent (Japanese-only plan)](https://github.com/kkamegawa/dotfiles/wiki/script-author-agents) | 2026-11-01 | [Issue #96](https://github.com/kkamegawa/dotfiles/issues/96) | — |
 | [Add Windows .NET and Visual Studio data paths to Claude Code permissions](https://github.com/kkamegawa/dotfiles/wiki/windows-dotnet-visual-studio-permissions) | 2026-11-02 | [Issue #101](https://github.com/kkamegawa/dotfiles/issues/101) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/windows-dotnet-visual-studio-permissions_ja) |
+| [Refresh APM skills into native user profiles during chezmoi apply](https://github.com/kkamegawa/dotfiles/wiki/apm-user-profile-staged-updates) | 2026-11-03 | [Issue #107](https://github.com/kkamegawa/dotfiles/issues/107) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/apm-user-profile-staged-updates_ja) |
 
 ## Development environment
 
