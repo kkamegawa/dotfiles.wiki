@@ -26,7 +26,7 @@ APM documents `--root` as redirecting install writes while resolving the manifes
 ## Implementation phases
 
 1. Extend staged-output validation to recognize only the expected APM local identity files and leave them out of publication.
-2. Update the English and Japanese architecture summaries, then inspect the changed files and syntax.
+2. Update both repository architecture documents, then inspect the changed files and syntax.
 
 ## Verification
 
