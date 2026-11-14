@@ -21,7 +21,7 @@ macOS の mise で、サポート中の .NET SDK チャネルである STS と L
 ## 設計
 
 - macOS の mise 要求を `dotnet = ["sts", "lts"]` にします。この alias は、サポート中の最新安定チャネルを追跡します。承認日現在は .NET 11 と .NET 10 です。
-- chezmoi template が過去の完全 SDK バージョンを追加しないよう、`~/.config/dotfiles/dotnet-retained-sdks.json` は空にします。
+- chezmoi template は旧形式の `dotnet-retained-sdks.json` を検証しますが、最新版のみの方針ではバージョン値を無視するため、既存 pin から古い SDK が再導入されることはありません。
 - macOS の更新 hook は要求チャネルを導入・更新し、置き換えた SDK を prune した後、`mise prune --tools dotnet` を実行して要求されていない SDK を削除します。対象は dotnet に限定し、Windows PowerShell の動作は維持します。
 - legacy な `~/.dotnet/sdk` から .NET 8 SDK を削除し、runtime cleanup では versioned runtime と `host/fxr` directory も削除対象にします。`~/.dotnet/tools` は維持します。
 - 共有 root では、現在インストールされている SDK major ごとに runtime family の最新 patch だけを残し、古い patch と SDK がない major の runtime を削除します。`~/.dotnet` も同じ major cleanup の対象とし、`~/.dotnet/tools` は維持します。

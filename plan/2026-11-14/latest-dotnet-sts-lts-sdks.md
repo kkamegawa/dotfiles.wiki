@@ -21,7 +21,7 @@ Sources: [.NET 10 downloads](https://dotnet.microsoft.com/en-us/download/dotnet/
 ## Design
 
 - Set the macOS mise request to `dotnet = ["sts", "lts"]`. These aliases follow the newest supported stable channels; on the approval date they resolve to .NET 11 and .NET 10.
-- Keep `~/.config/dotfiles/dotnet-retained-sdks.json` empty so exact historical versions are not re-added by the chezmoi template.
+- The chezmoi template validates the legacy `dotnet-retained-sdks.json` manifest but ignores its version entries under the latest-only policy, so existing pins cannot re-add old SDKs.
 - Update the macOS upgrade hook to install and upgrade the requested channels, prune replaced versions, and run `mise prune --tools dotnet` to remove SDKs that are no longer requested. This is scoped to dotnet; Windows PowerShell behavior stays unchanged.
 - Remove the legacy .NET 8 SDK directory from `~/.dotnet/sdk`; runtime cleanup also removes versioned runtime and `host/fxr` directories while preserving `~/.dotnet/tools`.
 - In the shared mise root, keep the highest installed patch for each runtime family and SDK major still installed; remove older runtime patches and runtime majors with no SDK. Apply the same major cleanup to `~/.dotnet`, preserving `~/.dotnet/tools`.
