@@ -35,8 +35,12 @@ macOS の mise で、サポート中の .NET SDK チャネルである STS と L
 
 ## 検証
 
-- mise が設定済みチャネルを、2026-11-14 時点で SDK 11.0.100 と SDK 10.0.404 に解決することを確認します。
-- cleanup 後、管理対象 root にある SDK が各 STS / LTS チャネルの最新版だけであることを `dotnet --list-sdks` で確認します。
-- `~/.dotnet/sdk` に .NET 8 がなく、`~/.dotnet/tools` と runtime ディレクトリが残っていることを確認します。
-- updater の macOS 分岐を確認し、PowerShell / Windows 側が未変更であることを確認します。
-- 既存の dotnet environment テストと shell 構文検証を実行し、自動確認と実機確認を分けて報告します。
+2026-11-14 に次を確認しました。
+
+- `mise latest dotnet@sts` は 11.0.100、`mise latest dotnet@lts` は 10.0.404 を返しました。
+- `mise install dotnet@sts dotnet@lts` は成功しました。11.0.100 は新規導入され、10.0.404 は導入済みでした。
+- `mise prune --dry-run --tools dotnet` は削除対象の旧 SDK を8件表示しました。`mise prune --tools dotnet --yes` で削除しました。
+- 管理対象 root の `dotnet --list-sdks` は 10.0.404 と 11.0.100 だけになりました。
+- legacy な `~/.dotnet/sdk` にあった唯一の SDK 8.0.404 を削除しました。`~/.dotnet/tools` は残り、共有 runtime root には .NET 8 / 10 / 11 の runtime が残っています。
+- macOS updater の `sh -n` と `git diff --check` は成功しました。dotnet environment の自動テストは実行していません。
+- Wiki route のローカル検証は成功しました。このセッションで公開 route の read-back は Web tool から確認できませんでした。

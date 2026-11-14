@@ -35,8 +35,12 @@ Sources: [.NET 10 downloads](https://dotnet.microsoft.com/en-us/download/dotnet/
 
 ## Verification
 
-- Confirm mise resolves the configured channels to SDK 11.0.100 and SDK 10.0.404 on 2026-11-14.
-- Confirm `dotnet --list-sdks` for the managed root lists only the latest STS and LTS SDKs after cleanup.
-- Confirm `~/.dotnet/sdk` no longer contains .NET 8 while `~/.dotnet/tools` and runtime directories remain.
-- Review the updater's macOS branch and confirm the PowerShell/Windows branch is unchanged.
-- Run the existing dotnet environment test and shell syntax validation; report automated and live-host checks separately.
+Observed on 2026-11-14:
+
+- `mise latest dotnet@sts` resolved to 11.0.100; `mise latest dotnet@lts` resolved to 10.0.404.
+- `mise install dotnet@sts dotnet@lts` succeeded; 11.0.100 was installed and 10.0.404 was already installed.
+- `mise prune --dry-run --tools dotnet` listed exactly eight obsolete SDK versions for removal. `mise prune --tools dotnet --yes` removed them.
+- `dotnet --list-sdks` now lists only 10.0.404 and 11.0.100 in the managed root.
+- The only SDK in the legacy `~/.dotnet/sdk` root, 8.0.404, was removed. `~/.dotnet/tools` remains populated, and the shared runtime root still contains .NET 8, 10, and 11 runtimes.
+- `sh -n` for the macOS updater and `git diff --check` passed. The automated dotnet environment tests were not run.
+- The local Wiki route validator passed. Public route read-back was unavailable in the web tools during this session.
