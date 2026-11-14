@@ -43,4 +43,4 @@ Observed on 2026-11-14:
 - `dotnet --list-sdks` now lists only 10.0.404 and 11.0.100 in the managed root.
 - The only SDK in the legacy `~/.dotnet/sdk` root, 8.0.404, was removed. `~/.dotnet/tools` remains populated, and the shared runtime root still contains .NET 8, 10, and 11 runtimes.
 - `sh -n` for the macOS updater and `git diff --check` passed. The automated dotnet environment tests were not run.
-- The local Wiki route validator passed. Public route read-back was unavailable in the web tools during this session.
+- The local Wiki route validator passed for both language pages and Home indexes. The published English page rendered successfully in GitHub Wiki; the paired Japanese page is present in the Wiki page list.

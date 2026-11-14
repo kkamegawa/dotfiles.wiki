@@ -43,4 +43,4 @@ macOS の mise で、サポート中の .NET SDK チャネルである STS と L
 - 管理対象 root の `dotnet --list-sdks` は 10.0.404 と 11.0.100 だけになりました。
 - legacy な `~/.dotnet/sdk` にあった唯一の SDK 8.0.404 を削除しました。`~/.dotnet/tools` は残り、共有 runtime root には .NET 8 / 10 / 11 の runtime が残っています。
 - macOS updater の `sh -n` と `git diff --check` は成功しました。dotnet environment の自動テストは実行していません。
-- Wiki route のローカル検証は成功しました。このセッションで公開 route の read-back は Web tool から確認できませんでした。
+- 両言語のページと Home index について Wiki route のローカル検証は成功しました。公開済み英語ページは GitHub Wiki 上に表示され、日本語の対応ページも Wiki のページ一覧にあります。
