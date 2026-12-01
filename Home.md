@@ -22,6 +22,7 @@ Welcome to the dotfiles wiki! This index groups approved implementation plans by
 | [Accept APM local installation metadata in staged outputs](https://github.com/kkamegawa/dotfiles/wiki/apm-local-installation-metadata) | 2026-11-08 | [Issue #109](https://github.com/kkamegawa/dotfiles/issues/109) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/apm-local-installation-metadata_ja) |
 | [Preserve Codex hook state during config merge](https://github.com/kkamegawa/dotfiles/wiki/preserve-codex-hook-state) | 2026-11-08 | — | [日本語](https://github.com/kkamegawa/dotfiles/wiki/preserve-codex-hook-state_ja) |
 | [Configure reciprocal reviews between Codex and Claude Code](https://github.com/kkamegawa/dotfiles/wiki/codex-claude-reciprocal-review) | 2026-11-16 | [#132](https://github.com/kkamegawa/dotfiles/issues/132) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/codex-claude-reciprocal-review_ja) |
+| [Run APM profile updates on demand](https://github.com/kkamegawa/dotfiles/wiki/manual-apm-profile-updates) | 2026-12-01 | [Issue #107](https://github.com/kkamegawa/dotfiles/issues/107) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/manual-apm-profile-updates_ja) |
 
 ## Development environment
 

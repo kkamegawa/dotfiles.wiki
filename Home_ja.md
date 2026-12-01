@@ -22,6 +22,7 @@ dotfiles Wiki へようこそ。この索引では、承認済みの実装計画
 | [Codex 設定マージ時に hook state を保持](https://github.com/kkamegawa/dotfiles/wiki/preserve-codex-hook-state_ja) | 2026-11-08 | — | [English](https://github.com/kkamegawa/dotfiles/wiki/preserve-codex-hook-state) |
 | [スクリプト作成サブエージェント](https://github.com/kkamegawa/dotfiles/wiki/script-author-agents) | 2026-11-01 | [Issue #96](https://github.com/kkamegawa/dotfiles/issues/96) | — |
 | [Codex と Claude Code の相互レビュー設定](https://github.com/kkamegawa/dotfiles/wiki/codex-claude-reciprocal-review_ja) | 2026-11-16 | [#132](https://github.com/kkamegawa/dotfiles/issues/132) | [English](https://github.com/kkamegawa/dotfiles/wiki/codex-claude-reciprocal-review) |
+| [APM プロファイルを必要なときに更新する](https://github.com/kkamegawa/dotfiles/wiki/manual-apm-profile-updates_ja) | 2026-12-01 | [Issue #107](https://github.com/kkamegawa/dotfiles/issues/107) | [English](https://github.com/kkamegawa/dotfiles/wiki/manual-apm-profile-updates) |
 
 ## 開発環境
 
