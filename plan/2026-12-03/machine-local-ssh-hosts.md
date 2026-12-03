@@ -20,4 +20,4 @@ Internal host definitions stay on each machine, survive `chezmoi apply`, and nev
 
 ## Migration
 
-Move existing local `Host` blocks into `~/.ssh/config.d/` before the first `chezmoi apply`, and merge duplicate `Host` entries while doing so.
+Move every existing local setting (`Host` and `Match` blocks, global options, `Include` lines) into `~/.ssh/config.d/` before the first `chezmoi apply`, and merge duplicate `Host` entries while doing so.

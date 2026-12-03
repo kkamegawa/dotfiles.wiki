@@ -20,4 +20,4 @@
 
 ## 移行
 
-最初の `chezmoi apply` の前に、既存のローカル `Host` ブロックを `~/.ssh/config.d/` へ移す。重複する `Host` はこのときにまとめる。
+最初の `chezmoi apply` の前に、既存のローカル設定（`Host` と `Match` のブロック、グローバルオプション、`Include` 行）をすべて `~/.ssh/config.d/` へ移す。重複する `Host` はこのときにまとめる。
