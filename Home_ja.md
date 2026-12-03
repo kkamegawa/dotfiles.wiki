@@ -28,5 +28,6 @@ dotfiles Wiki へようこそ。この索引では、承認済みの実装計画
 
 | 計画 | 日付 | 関連 Issue | English |
 | --- | --- | --- | --- |
+| [マシン固有の SSH ホストを chezmoi の管理外に置く](https://github.com/kkamegawa/dotfiles/wiki/machine-local-ssh-hosts_ja) | 2026-12-03 | [Issue #142](https://github.com/kkamegawa/dotfiles/issues/142) | [English](https://github.com/kkamegawa/dotfiles/wiki/machine-local-ssh-hosts) |
 | [CLI・IDE・エージェント間で macOS 開発環境を統一](https://github.com/kkamegawa/dotfiles/wiki/macos-environment-consistency_ja) | 2026-10-26 | [Issue #83](https://github.com/kkamegawa/dotfiles/issues/83) | [English](https://github.com/kkamegawa/dotfiles/wiki/macos-environment-consistency) |
 | [macOS では .NET の STS / LTS 最新版 SDK のみを保持](https://github.com/kkamegawa/dotfiles/wiki/latest-dotnet-sts-lts-sdks_ja) | 2026-11-14 | [Issue #128](https://github.com/kkamegawa/dotfiles/issues/128) | [English](https://github.com/kkamegawa/dotfiles/wiki/latest-dotnet-sts-lts-sdks) |
