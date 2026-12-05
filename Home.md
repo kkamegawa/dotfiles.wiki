@@ -28,6 +28,7 @@ Welcome to the dotfiles wiki! This index groups approved implementation plans by
 
 | Plan | Date | Tracking | 日本語 |
 | --- | --- | --- | --- |
+| [Exclude ~/.ssh from chezmoi in dev containers](https://github.com/kkamegawa/dotfiles/wiki/devcontainer-ssh-ignore) | 2026-12-05 | [Issue #143](https://github.com/kkamegawa/dotfiles/issues/143) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/devcontainer-ssh-ignore_ja) |
 | [Keep machine-local SSH hosts outside chezmoi](https://github.com/kkamegawa/dotfiles/wiki/machine-local-ssh-hosts) | 2026-12-03 | [Issue #142](https://github.com/kkamegawa/dotfiles/issues/142) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/machine-local-ssh-hosts_ja) |
 | [Unify macOS development environments across CLI, IDEs, and agents](https://github.com/kkamegawa/dotfiles/wiki/macos-environment-consistency) | 2026-10-26 | [Issue #83](https://github.com/kkamegawa/dotfiles/issues/83) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/macos-environment-consistency_ja) |
 | [Keep the latest .NET STS and LTS SDKs on macOS](https://github.com/kkamegawa/dotfiles/wiki/latest-dotnet-sts-lts-sdks) | 2026-11-14 | [Issue #128](https://github.com/kkamegawa/dotfiles/issues/128) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/latest-dotnet-sts-lts-sdks_ja) |
