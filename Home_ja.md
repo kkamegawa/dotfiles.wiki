@@ -24,6 +24,7 @@ dotfiles Wiki へようこそ。この索引では、承認済みの実装計画
 | [Codex と Claude Code の相互レビュー設定](https://github.com/kkamegawa/dotfiles/wiki/codex-claude-reciprocal-review_ja) | 2026-11-16 | [#132](https://github.com/kkamegawa/dotfiles/issues/132) | [English](https://github.com/kkamegawa/dotfiles/wiki/codex-claude-reciprocal-review) |
 | [APM プロファイルを必要なときに更新する](https://github.com/kkamegawa/dotfiles/wiki/manual-apm-profile-updates_ja) | 2026-12-01 | [Issue #107](https://github.com/kkamegawa/dotfiles/issues/107) | [English](https://github.com/kkamegawa/dotfiles/wiki/manual-apm-profile-updates) |
 | [GitHub Copilot Evals と pstack-ghcp を Copilot CLI に追加](https://github.com/kkamegawa/dotfiles/wiki/copilot-only-plugins_ja) | 2026-12-12 | [Issue #157](https://github.com/kkamegawa/dotfiles/issues/157) | [English](https://github.com/kkamegawa/dotfiles/wiki/copilot-only-plugins) |
+| [TFSUG.JP の全プラグインと単体スキルを管理する](https://github.com/kkamegawa/dotfiles/wiki/all-tfsugjp-plugins-and-standalone-skills_ja) | 2026-12-12 | [Issue #159](https://github.com/kkamegawa/dotfiles/issues/159) | [English](https://github.com/kkamegawa/dotfiles/wiki/all-tfsugjp-plugins-and-standalone-skills) |
 
 ## 開発環境
 
