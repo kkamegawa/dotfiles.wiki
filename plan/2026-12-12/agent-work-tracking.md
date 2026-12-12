@@ -10,6 +10,8 @@ Keep reviews focused by separating design decisions, implementation with tests, 
 
 Separate tasks, automated checks and manual checks in the tracking record. Verify and commit each task, mark evidenced items and comment with the commit ID and test results. Reference an existing commit for verification alone. Reconcile records after history changes. Maintain task.md only by explicit request.
 
+Keep standing instructions short and route each phase to its own skill. Load `github-work-tracking` or `azure-devops-work-tracking` for implementation, resumption and evidence updates. Load planning, Wiki and PR guidance only for those operations. Check shared text length, client-specific instructions and skill references.
+
 ## Delivery order and verification
 
 Update the managed Codex, Claude and Copilot instructions in one configuration change. Compare shared sections and inspect preservation of client-specific instructions.
