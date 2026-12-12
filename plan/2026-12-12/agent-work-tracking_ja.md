@@ -13,3 +13,5 @@
 ## 実装順と検証
 
 Codex、Claude、Copilot の配布元を1つの設定変更として更新する。共通部分の一致と個別ルールの保持を差分で確認する。
+
+[PR #164](https://github.com/kkamegawa/dotfiles/pull/164)

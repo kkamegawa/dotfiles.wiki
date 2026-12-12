@@ -13,3 +13,5 @@ Separate tasks, automated checks and manual checks in the tracking record. Verif
 ## Delivery order and verification
 
 Update the managed Codex, Claude and Copilot instructions in one configuration change. Compare shared sections and inspect preservation of client-specific instructions.
+
+[PR #164](https://github.com/kkamegawa/dotfiles/pull/164)
