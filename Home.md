@@ -26,6 +26,7 @@ Welcome to the dotfiles wiki! This index groups approved implementation plans by
 | [Add GitHub Copilot Evals and pstack-ghcp to Copilot CLI](https://github.com/kkamegawa/dotfiles/wiki/copilot-only-plugins) | 2026-12-12 | [Issue #157](https://github.com/kkamegawa/dotfiles/issues/157) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/copilot-only-plugins_ja) |
 | [Manage all TFSUG.JP plugins and standalone skills](https://github.com/kkamegawa/dotfiles/wiki/all-tfsugjp-plugins-and-standalone-skills) | 2026-12-12 | [Issue #159](https://github.com/kkamegawa/dotfiles/issues/159) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/all-tfsugjp-plugins-and-standalone-skills_ja) |
 | [Work tracking for three agents](https://github.com/kkamegawa/dotfiles/wiki/agent-work-tracking) | 2026-12-12 | [Issue #163](https://github.com/kkamegawa/dotfiles/issues/163) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/agent-work-tracking_ja) |
+| [Recover from Windows marketplace activation failures](https://github.com/kkamegawa/dotfiles/wiki/codex-marketplace-activation) | 2026-12-13 | [Issue #165](https://github.com/kkamegawa/dotfiles/issues/165) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/codex-marketplace-activation_ja) |
 
 ## Development environment
 

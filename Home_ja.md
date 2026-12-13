@@ -26,6 +26,7 @@ dotfiles Wiki へようこそ。この索引では、承認済みの実装計画
 | [GitHub Copilot Evals と pstack-ghcp を Copilot CLI に追加](https://github.com/kkamegawa/dotfiles/wiki/copilot-only-plugins_ja) | 2026-12-12 | [Issue #157](https://github.com/kkamegawa/dotfiles/issues/157) | [English](https://github.com/kkamegawa/dotfiles/wiki/copilot-only-plugins) |
 | [TFSUG.JP の全プラグインと単体スキルを管理する](https://github.com/kkamegawa/dotfiles/wiki/all-tfsugjp-plugins-and-standalone-skills_ja) | 2026-12-12 | [Issue #159](https://github.com/kkamegawa/dotfiles/issues/159) | [English](https://github.com/kkamegawa/dotfiles/wiki/all-tfsugjp-plugins-and-standalone-skills) |
 | [3つのエージェントの作業管理](https://github.com/kkamegawa/dotfiles/wiki/agent-work-tracking_ja) | 2026-12-12 | [Issue #163](https://github.com/kkamegawa/dotfiles/issues/163) | [English](https://github.com/kkamegawa/dotfiles/wiki/agent-work-tracking) |
+| [Windows で marketplace の更新反映に失敗した場合の復旧](https://github.com/kkamegawa/dotfiles/wiki/codex-marketplace-activation_ja) | 2026-12-13 | [Issue #165](https://github.com/kkamegawa/dotfiles/issues/165) | [English](https://github.com/kkamegawa/dotfiles/wiki/codex-marketplace-activation) |
 
 ## 開発環境
 
