@@ -15,6 +15,7 @@ Welcome to the dotfiles wiki! This index groups approved implementation plans by
 
 | Plan | Date | Tracking | 日本語 |
 | --- | --- | --- | --- |
+| [Fix the MicrosoftDocs plugin declaration](https://github.com/kkamegawa/dotfiles/wiki/microsoftdocs-marketplace) | 2026-12-20 | [Issue #173](https://github.com/kkamegawa/dotfiles/issues/173) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/microsoftdocs-marketplace_ja) |
 | [Separate shared and local ownership for Codex and Claude configs](https://github.com/kkamegawa/dotfiles/wiki/Plan-codex-claude-config-ownership) | 2026-10-19 | [Issue #68](https://github.com/kkamegawa/dotfiles/issues/68) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/Plan-codex-claude-config-ownership_ja) |
 | [Script author subagent (Japanese-only plan)](https://github.com/kkamegawa/dotfiles/wiki/script-author-agents) | 2026-11-01 | [Issue #96](https://github.com/kkamegawa/dotfiles/issues/96) | — |
 | [Add Windows .NET and Visual Studio data paths to Claude Code permissions](https://github.com/kkamegawa/dotfiles/wiki/windows-dotnet-visual-studio-permissions) | 2026-11-02 | [Issue #101](https://github.com/kkamegawa/dotfiles/issues/101) | [日本語](https://github.com/kkamegawa/dotfiles/wiki/windows-dotnet-visual-studio-permissions_ja) |
